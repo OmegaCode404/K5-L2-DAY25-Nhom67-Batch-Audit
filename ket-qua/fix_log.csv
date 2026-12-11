@@ -1,0 +1,4 @@
+lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
+lo1,toan_lo,ALL,dx/dy,"-0.30, +0.40",L-XY: tam diem LiDAR quanh Cyclist/Pedestrian lech (-0.216 +0.362 m) so voi tam box,220,"pts_off_cyc=[-0.216,0.362]; E6=18","pts_off_cyc=[-0.016,-0.005]; E6=5",s01f29:p1; s01f59:p3
+lo4,toan_lo,Car,scale_lwh,"1.176, 1.176, 1.176 (--keep-base)",L-SIZE: Car nho hon ~15% so voi Bang 4.3 va cac lo khac (in_table_4_3=0.00),135,"lwh=(3.54,1.49,1.27); in4.3=0.00; E3=49","lwh=(4.16,1.75,1.50); in4.3=0.64; E3=2",s02f06:p1; s02f06:p12
+lo6,toan_lo,ALL,dz,-0.53,L-Z: day box cao hon mat dat +0.518 m (Car) va +0.555 m (Cyclist),192,"base-gz_car=+0.518; base-gz_cyc=+0.555; E2=135","base-gz_car=-0.012; base-gz_cyc=+0.025; E2=78",s01f43:p3; s01f43:p5

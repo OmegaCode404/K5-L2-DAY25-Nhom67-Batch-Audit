@@ -1,0 +1,81 @@
+{
+  "group": "Nhom67",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "ALL",
+      "fix": {
+        "dx": -0.3,
+        "dy": 0.4
+      },
+      "evidence": "pts_off_cyc=[-0.216, +0.362] m (n=69), E6=18 trước sửa; sau sửa pts_off_cyc=[-0.016, -0.005] m, E6=5",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 5,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "không chỉ số lô nào vượt ngưỡng (base-gz_car=+0.079 m, in4.3_car=0.51); 8/30 Cyclist E3 lẻ ghi TK-4",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 7,
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "opp_rate=0.412 (7/17 cặp < 0.50) do xe đạp đi làn ngược chiều; base-gz_car=+0.049 m, in4.3_car=0.61",
+      "verdict": "Release",
+      "root_cause": "nhãn",
+      "opened": 7,
+      "final_file": ""
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {
+        "scale_l": 1.176,
+        "scale_w": 1.176,
+        "scale_h": 1.176,
+        "keep_base": true
+      },
+      "evidence": "Car lwh=(3.54, 1.49, 1.27) m, in4.3=0.00 (0/135), E3=49; sau scale 1.176 đạt (4.16, 1.75, 1.50) m, in4.3=0.64, E3=2",
+      "verdict": "Release",
+      "root_cause": "quy trình",
+      "opened": 5,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Car/Cyclist đạt chuẩn (base-gz=+0.143/+0.026 m, in4.3=0.69/0.94); Pedestrian n=10 nhỏ nên không kết luận lỗi lô",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 7,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "ALL",
+      "fix": {
+        "dz": -0.53
+      },
+      "evidence": "base-gz_car=+0.518 m (n=117), base-gz_cyc=+0.555 m (n=56), E2=135/192; sau dz=-0.53 đạt -0.012/+0.025 m",
+      "verdict": "Release",
+      "root_cause": "cảm biến",
+      "opened": 5,
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}

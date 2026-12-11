@@ -123,7 +123,7 @@ def batch_rule_base(lot, ctx):
         if len(diffs) >= min_n:
             med_diff = round(statistics.median(diffs), 3)
             evidence[f"median_base_minus_ground_{cls.lower()}"] = med_diff
-            if abs(med_diff) > 0.30:
+            if abs(med_diff) > 0.35:
                 flag = True
                 evidence[f"ref_{cls.lower()}"] = ref
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
@@ -151,13 +151,14 @@ def batch_rule_size(lot, ctx):
 
 
 def batch_rule_points_offset(lot, ctx):
-    """Đo độ lệch trung vị giữa tâm điểm LiDAR bên trong box (ctx.points_in) và tâm box."""
+    """Đo độ lệch trung vị giữa tâm điểm LiDAR quanh/trong box (mở rộng 0.5 m) và tâm box."""
     evidence, flag = {}, False
     for cls in SIZES:
         group = [b for b in lot if b["label"] == cls]
         dxs, dys, dvs, dzs = [], [], [], []
         for b in group:
-            pts = ctx.points_in(b)
+            pts, u, v = ctx.footprint(b)
+            pts = pts[(u <= b["l"] / 2 + 0.5) & (v <= b["w"] / 2 + 0.5) & (abs(pts[:, 2] - b["z"]) <= b["h"] / 2)]
             if len(pts) < 10:
                 continue
             mx, my, mz = float(np.median(pts[:, 0])), float(np.median(pts[:, 1])), float(np.median(pts[:, 2]))

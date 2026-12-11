@@ -1,0 +1,37 @@
+lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo1,s01f29,p4,Car,2,P2,Y,E6,chinh,toan_lo,Y,Thieu diem LiDAR trong box do lech XY (-0.30 +0.40 m)
+lo1,s01f29,p5,Car,2,P2,Y,E6,chinh,toan_lo,Y,0 diem ben trong box truoc khi dich XY
+lo1,s01f29,p7,Cyclist,2,P2,Y,E2,nhe,toan_lo,Y,Tam diem LiDAR lech (+0.36 m theo Y) so voi tam box
+lo2,s01f05,p3,Cyclist,2,P2,Y,E3,chinh,le,N,Chieu cao box 1.15 m nho hon Bang 4.3
+lo2,s01f05,p5,Cyclist,2,P2,Y,E3,chinh,le,N,Chieu cao box 1.17 m nho hon Bang 4.3
+lo2,s01f44,p6,Cyclist,2,P2,Y,E3,chinh,le,N,Kich thuoc 1.46x0.76x0.92 m loi le
+lo2,s01f05,p2,Car,2,P2,Y,OK,,le,N,Kiem tra ngau nhien: box khop cum diem LiDAR
+lo2,s01f05,p8,Truck,2,P2,Y,OK,,le,N,Kiem tra ngau nhien: 648 diem khop than xe
+lo3,s01f33,p6,Cyclist,2,P3,Y,OK,,le,N,Nguoc Car p31 nhung di lan nguoc chieu that
+lo3,s03f14,p17,Cyclist,2,P3,Y,OK,,le,N,Nguoc Car p4 do di lan nguoc chieu
+lo3,s01f33,p3,Cyclist,2,P3,Y,E2,nhe,le,N,Day box cao hon mat dat cuc bo
+lo3,s01f33,p1,Pedestrian,2,P3,Y,OK,,le,N,Kiem tra ngau nhien: khop diem
+lo3,s01f33,p2,Cyclist,2,P3,Y,OK,,le,N,Kiem tra ngau nhien: khop diem
+lo4,s02f06,p1,Car,2,P4,Y,E3,nang,toan_lo,Y,Car 3.09x1.36x1.29 m nho hon ~15% so voi chuan
+lo4,s02f06,p12,Car,2,P4,Y,E3,nang,toan_lo,Y,Car 3.35x1.62x1.17 m co kich thuoc dong loat
+lo4,s02f06,p13,Car,2,P4,Y,E3,nang,toan_lo,Y,Car 3.03x1.42x1.20 m ngoai Bang 4.3
+lo5,s01f18,p9,Car,2,P5,Y,E6,chinh,le,N,0 diem LiDAR o xa/bi che (loi le)
+lo5,s01f18,p10,Car,2,P5,Y,E6,chinh,le,N,Chi co 1 diem LiDAR trong box
+lo5,s01f18,p1,Car,2,P5,Y,E2,nhe,le,N,Day box lech mat dat cuc bo
+lo5,s01f18,p2,Car,2,P5,Y,OK,,le,N,Kiem tra ngau nhien: box dat chuan
+lo5,s01f18,p4,Car,2,P5,Y,OK,,le,N,Kiem tra ngau nhien: 970 diem khop than xe
+lo6,s01f43,p3,Car,2,P1,Y,E2,nang,toan_lo,Y,Day box lo lung -1.43 so voi mat dat -1.82 m
+lo6,s01f43,p5,Cyclist,2,P1,Y,E2,nang,toan_lo,Y,Day box lo lung -1.06 so voi mat dat -1.42 m
+lo6,s01f43,p8,Cyclist,2,P1,Y,E2,nang,toan_lo,Y,Day box lo lung -0.69 so voi mat dat -1.92 m
+lo1,s01f29,p1,Cyclist,3,P3,Y,OK,,toan_lo,Y,Xac minh sau sua dx=-0.30 dy=+0.40: tam diem khop box
+lo1,s01f59,p3,Cyclist,3,P3,Y,OK,,toan_lo,Y,Xac minh sau sua: het lech XY
+lo2,s01f05,p6,Car,3,P3,Y,OK,,le,N,Xac minh vong 3: khong co loi ca lo
+lo2,s01f44,p8,Cyclist,3,P3,Y,E2,nhe,le,N,Xac minh vong 3: chi lech do cao cuc bo
+lo3,s03f45,p3,Cyclist,3,P4,Y,OK,,le,N,Xac minh vong 3: di lan nguoc chieu hop le
+lo3,s01f33,p4,Car,3,P4,Y,E2,nhe,le,N,Xac minh vong 3: lech cuc bo o ria duong
+lo4,s02f06,p2,Car,3,P5,Y,OK,,toan_lo,Y,Xac minh sau sua scale 1.176: kich thuoc dat Bang 4.3
+lo4,s02f06,p3,Car,3,P5,Y,OK,,toan_lo,Y,Xac minh sau sua: giu nguyen day box tot
+lo5,s01f18,p5,Cyclist,3,P1,Y,OK,,le,N,Xac minh vong 3: Cyclist dat chuan
+lo5,s01f18,p7,Cyclist,3,P1,Y,E2,nhe,le,N,Xac minh vong 3: loi le E2
+lo6,s01f43,p2,Car,3,P2,Y,OK,,toan_lo,Y,Xac minh sau sua dz=-0.53: day box cham mat dat
+lo6,s01f43,p4,Cyclist,3,P2,Y,OK,,toan_lo,Y,Xac minh sau sua dz=-0.53: het lo lung

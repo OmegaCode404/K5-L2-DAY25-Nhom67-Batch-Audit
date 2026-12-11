@@ -11,15 +11,8 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 
 | MSSV | Họ và tên | Mã vai | Phần việc |
 | --- | --- | --- | --- |
-<<<<<<< HEAD
-| `<MSSV_P1>` | `<Họ và tên P1>` | P1 | Kế hoạch kiểm định, mã lỗi, nguyên nhân gốc; điều phối quyết định cuối |
-| `<MSSV_P2>` | `<Họ và tên P2>` | P2 | Script kiểm tra lô (`batch_checks.py`), đo trước/sau sửa (`fix_lot.py` nếu chỉnh) |
-| `<MSSV_P3>` | `<Họ và tên P3>` | P3 | Nhật ký mở box và sửa (`audit_log.csv`, `fix_log.csv`), theo dõi ngân sách 40 lượt |
-| `<MSSV_P4>` | `<Họ và tên P4>` | P4 | QC (`qc.csv`), quyết định (`decision.md`), báo cáo lỗi model và phối hợp ≥ 3 phiếu lỗi |
+| 2A202603102 | Vũ Minh Châu | P1 | Kế hoạch kiểm định, mã lỗi, nguyên nhân gốc; điều phối quyết định cuối |
 | 2A202603068 | Bùi Công Đạt | P5 | Điều phối T4, đổi vòng, rà tên tệp/hồ sơ nộp, tổng hợp `present.pdf` và `group_report.md` |
-=======
-| 2A202603102 | Vũ Minh Châu | P1 | Kế hoạch kiểm định, mã lỗi, nguyên nhân gốc; phối hợp chốt quyết định |
->>>>>>> c7841a4d01232d85883a0bd888b99652525d4897
 
 ## Chia vòng
 
@@ -49,11 +42,10 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 
 | Vai trò | Thành viên |
 | --- | --- |
-
 | Phụ trách hướng dẫn: kế hoạch, mã lỗi, luật quyết định, nguyên nhân gốc | Vũ Minh Châu (P1) |
 | Phụ trách script: `batch_checks.py`, `fix_lot.py` | |
 | Phụ trách nhật ký: nhật ký mở box và sửa, ngân sách, báo cáo lỗi model, phiếu lỗi | |
 | Phụ trách QC: QC ≥ 60 box, `qc.csv`, `decision.md` | |
-| Tổng hợp: theo dõi đổi vòng, rà tên tệp, tổng hợp bằng chứng và phối hợp làm slide/báo cáo | Bùi Công Đạt(P5) |
+| Tổng hợp: theo dõi đổi vòng, rà tên tệp, tổng hợp bằng chứng và phối hợp làm slide/báo cáo | Bùi Công Đạt (P5) |
 
 Làm lô nào thì ngồi máy giữ task của lô đó; máy chung giữ đủ 6 lô (xem [RULES](RULES.md)). Mỗi người ghi một quyết định mình đã đổi sau khi mở box, đưa vào slide 4.

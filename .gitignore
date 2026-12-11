@@ -23,6 +23,7 @@ coach_*
 *.csv
 !/templates/*.csv
 !/templates/*.json
+/Nhom67_Day25_GuiNhom/
 
 # Chỉ các đầu ra đã quy định được đưa lên fork public.
 !/ket-qua/audit_log.csv

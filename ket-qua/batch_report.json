@@ -1,9 +1,29 @@
 [
   {
     "lot": "lo1",
-    "flag": false,
-    "type": "L-NONE",
-    "evidence": {}
+    "flag": true,
+    "type": "L-XY",
+    "evidence": {
+      "pts_offset_xy_car": [
+        -0.532,
+        0.199
+      ],
+      "pts_offset_vz_car": [
+        0.127,
+        -0.008
+      ],
+      "n_pts_car": 135,
+      "pts_offset_xy_cyclist": [
+        -0.216,
+        0.362
+      ],
+      "pts_offset_vz_cyclist": [
+        0.12,
+        -0.029
+      ],
+      "n_pts_cyclist": 69
+    },
+    "rule": "batch_rule_points_offset"
   },
   {
     "lot": "lo2",
