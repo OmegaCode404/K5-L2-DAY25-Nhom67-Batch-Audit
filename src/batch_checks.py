@@ -109,22 +109,121 @@ def rule_points(box, ctx):
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
 
 def batch_rule_base(lot, ctx):
-    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
+    """Kiểm tra độ cao đáy box so với mặt đất quanh box (ctx.ground_z) và REF_BASE theo từng class."""
     evidence, flag = {}, False
     for cls, ref in REF_BASE.items():
-        values = [base(b) for b in lot if b["label"] == cls]
-        if len(values) < 5:
+        group = [b for b in lot if b["label"] == cls]
+        if len(group) < 5:
             continue
-        median = round(statistics.median(values), 3)
-        evidence[f"median_base_{cls.lower()}"] = median
-        evidence[f"n_{cls.lower()}"] = len(values)
-        if abs(median - ref) > 0.25:
-            flag = True
-            evidence[f"ref_{cls.lower()}"] = ref
+        med_base = round(statistics.median(base(b) for b in group), 3)
+        evidence[f"median_base_{cls.lower()}"] = med_base
+        evidence[f"n_{cls.lower()}"] = len(group)
+        diffs = [base(b) - gz for b in group if (gz := ctx.ground_z(b)) is not None]
+        min_n = 5 if len(lot) < 30 else 15
+        if len(diffs) >= min_n:
+            med_diff = round(statistics.median(diffs), 3)
+            evidence[f"median_base_minus_ground_{cls.lower()}"] = med_diff
+            if abs(med_diff) > 0.30:
+                flag = True
+                evidence[f"ref_{cls.lower()}"] = ref
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def batch_rule_size(lot, ctx):
+    """Kiểm tra trung vị kích thước (l, w, h) và tỉ lệ nằm trong Bảng 4.3 theo từng class."""
+    evidence, flag = {}, False
+    for cls, bounds in SIZES.items():
+        group = [b for b in lot if b["label"] == cls]
+        if len(group) < 5:
+            continue
+        med_l = round(statistics.median(b["l"] for b in group), 3)
+        med_w = round(statistics.median(b["w"] for b in group), 3)
+        med_h = round(statistics.median(b["h"] for b in group), 3)
+        inside = sum(all(low <= b[k] <= high for k, (low, high) in zip("lwh", bounds)) for b in group)
+        rate = round(inside / len(group), 3)
+        key = cls.lower()
+        evidence[f"median_lwh_{key}"] = [med_l, med_w, med_h]
+        evidence[f"in_table_4_3_{key}"] = rate
+        evidence[f"n_{key}"] = len(group)
+        if len(group) >= 15 and rate < 0.20:
+            flag = True
+    return {"flag": flag, "type": "L-SIZE" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_points_offset(lot, ctx):
+    """Đo độ lệch trung vị giữa tâm điểm LiDAR bên trong box (ctx.points_in) và tâm box."""
+    evidence, flag = {}, False
+    for cls in SIZES:
+        group = [b for b in lot if b["label"] == cls]
+        dxs, dys, dvs, dzs = [], [], [], []
+        for b in group:
+            pts = ctx.points_in(b)
+            if len(pts) < 10:
+                continue
+            mx, my, mz = float(np.median(pts[:, 0])), float(np.median(pts[:, 1])), float(np.median(pts[:, 2]))
+            dx, dy, dz = mx - b["x"], my - b["y"], mz - b["z"]
+            c, s = math.cos(b["yaw"]), math.sin(b["yaw"])
+            dxs.append(dx)
+            dys.append(dy)
+            dvs.append(-s * dx + c * dy)
+            dzs.append(dz)
+        if len(dxs) < 10:
+            continue
+        med_dx = round(statistics.median(dxs), 3)
+        med_dy = round(statistics.median(dys), 3)
+        med_dv = round(statistics.median(dvs), 3)
+        med_dz = round(statistics.median(dzs), 3)
+        key = cls.lower()
+        evidence[f"pts_offset_xy_{key}"] = [med_dx, med_dy]
+        evidence[f"pts_offset_vz_{key}"] = [med_dv, med_dz]
+        evidence[f"n_pts_{key}"] = len(dxs)
+        # Car chỉ có điểm LiDAR ở mặt hướng về ego nên dễ lệch dọc trục chiếu; yêu cầu lệch ngang (dv) lớn
+        # hoặc lệch mặt bằng trên class nhỏ (Cyclist/Pedestrian) để tránh báo nhầm.
+        if len(dxs) >= 15 and (abs(med_dv) > 0.35 or (cls != "Car" and math.hypot(med_dx, med_dy) > 0.35)):
+            flag = True
+    return {"flag": flag, "type": "L-XY" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_cyclist_yaw(lot, ctx):
+    """Tính tỉ lệ Cyclist quay ngược (lệch yaw > 135 độ) so với Car gần nhất trong bán kính 8 m."""
+    opp, total = 0, 0
+    for box in lot:
+        if box["label"] != "Cyclist":
+            continue
+        cars = [o for o in ctx.neighbors(box, 8.0) if o["label"] == "Car"]
+        if not cars:
+            continue
+        total += 1
+        nearest = min(cars, key=lambda o: math.hypot(o["x"] - box["x"], o["y"] - box["y"]))
+        dyaw = abs((box["yaw"] - nearest["yaw"] + math.pi) % math.tau - math.pi)
+        if dyaw > math.radians(135):
+            opp += 1
+    rate = round(opp / total, 3) if total else 0.0
+    flag = total >= 10 and rate > 0.50
+    return {
+        "flag": flag,
+        "type": "L-YAW" if flag else "L-NONE",
+        "evidence": {"opp_cyclists": opp, "total_pairs": total, "opp_rate": rate},
+    }
+
+
+def batch_rule_error_rates(lot, ctx):
+    """Tổng hợp tỉ lệ box bị cảnh báo theo từng mã E2, E3, E6."""
+    n = len(lot)
+    if not n:
+        return {"flag": False, "type": "L-NONE", "evidence": {}}
+    e2 = sum(1 for b in lot if rule_base(b, ctx))
+    e3 = sum(1 for b in lot if rule_size(b, ctx))
+    e6 = sum(1 for b in lot if rule_points(b, ctx))
+    e6_rate = round(e6 / n, 3)
+    evidence = {
+        "n_total": n,
+        "e2_rate": round(e2 / n, 3),
+        "e3_rate": round(e3 / n, 3),
+        "e6_rate": e6_rate,
+    }
+    flag = n >= 15 and e6_rate > 0.30
+    return {"flag": flag, "type": "L-OTHER" if flag else "L-NONE", "evidence": evidence}
 
 
 def read_lot(path):
