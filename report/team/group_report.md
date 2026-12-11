@@ -31,8 +31,10 @@
 - T6 · QC & phán quyết khóa: [qc.csv](../../ket-qua/qc.csv), [decision.md](../../ket-qua/decision.md), [diagnosis.json](../../ket-qua/diagnosis.json)
 - T7–T8 · Slide phản biện: [present.pdf](../../ket-qua/present.pdf)
 
-## 4. Kết luận sau phản biện và điều nhóm bỏ sót
+## 4. Kết luận sau tự đối chiếu và điều nhóm lưu ý
 
-- **Điều nhóm bỏ sót (T7):** `<điền sau khi Coach công bố đáp án>`
-- **Quyết định giữ / đổi sau phản biện (T8):** `<dẫn số liệu cụ thể; nếu đổi thì dẫn tới ket-qua/verdict_revised.json>`
-- **Bài học chính:** `<1–2 ý ngắn về độ tin cậy của pre-label / script>`
+- **Điều nhóm bỏ sót / cần lưu ý (T7):** Nhóm không có buổi trình bày phản biện trực tiếp trước Coach và chưa có đáp án công bố. Qua tự rà hồ sơ, các điểm còn lưu ý gồm: `lo5` có `Pedestrian` `n=10` ít mẫu, và `lo3` (`opp_rate=0.412`), `lo6` (`opp_rate=0.370`) chỉ dưới ngưỡng `0.50` của quy tắc `L-YAW`. (T1 đã bổ sung từ dữ liệu Day 24 lát `L2` ở [prelabel_report.md](../../ket-qua/prelabel_report.md).)
+- **Quyết định giữ / đổi (T8):** **Giữ nguyên** phán quyết `Release` cho cả 6 lô như trong [diagnosis.json](../../ket-qua/diagnosis.json) (không tạo `ket-qua/verdict_revised.json`). Cả 3 lô đã sửa (`lo1`, `lo4`, `lo6`) đều đạt ngưỡng sau sửa trong [batch_report_sau_sua.json](../../ket-qua/batch_report_sau_sua.json) và mẫu QC 60 box trong [qc.csv](../../ket-qua/qc.csv) không còn lỗi `nang`/`chinh`.
+- **Bài học chính:**
+  - Script không thay thế việc mở CVAT: `batch_rule_base` starter báo nhầm `lo1`, `lo3`, `lo4` khi không trừ `ground_z`, còn `points_in` hẹp từng bỏ sót `L-XY` của `lo1`.
+  - Cần tách rõ lỗi lẻ của model (`lo2` `E3=8/30` Cyclist, `lo5` `E6` ở xa/bị che) với lỗi cả lô trước khi chạy công cụ sửa hàng loạt.

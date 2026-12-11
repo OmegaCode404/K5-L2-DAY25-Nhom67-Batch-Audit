@@ -11,8 +11,9 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 
 | MSSV | Họ và tên | Mã vai | Phần việc |
 | --- | --- | --- | --- |
-| 2A202603102 | Vũ Minh Châu | P1 | Kế hoạch kiểm định, mã lỗi, nguyên nhân gốc; điều phối quyết định cuối |
-| 2A202603068 | Bùi Công Đạt | P5 | Điều phối T4, đổi vòng, rà tên tệp/hồ sơ nộp, tổng hợp `present.pdf` và `group_report.md` |
+| 03102 | Vũ Minh Châu | P1 | Kế hoạch kiểm định, mã lỗi, nguyên nhân gốc; điều phối quyết định cuối |
+| 03203 | Chu Việt Hùng | P3 | Đọc báo cáo script `lo4`, mở box `lo3`, xác minh sau sửa `lo1`, `lo2` |
+| 03068 | Bùi Công Đạt | P5 | Điều phối T4, đổi vòng, rà tên tệp/hồ sơ nộp, tổng hợp `present.pdf` và `group_report.md` |
 
 ## Chia vòng
 

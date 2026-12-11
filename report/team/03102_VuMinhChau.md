@@ -1,6 +1,6 @@
 # Báo cáo cá nhân · Vũ Minh Châu · P1
 
-- **MSSV:** 2A202603102
+- **MSSV:** `03102` (mã đầy đủ: `2A202603102`)
 - **Phần việc:** lập kế hoạch kiểm định; thống nhất mã lỗi, điều kiện kết luận và nguyên nhân gốc; phối hợp chốt `diagnosis.json`.
 - **Phân công T4:** vòng 1 đọc báo cáo script cho `lo1`, `lo2`; vòng 2 mở box và sửa `lo6`; vòng 3 xác minh sau sửa `lo5`.
 

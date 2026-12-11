@@ -1,6 +1,6 @@
 # Báo cáo cá nhân · Chu Việt Hùng · P3
 
-- **MSSV:** `2A202603203`
+- **MSSV:** `03203` (mã đầy đủ: `2A202603203`)
 - **Mã vai:** `P3`
 - **Nhóm:** Nhom67 · Lớp L2A
 - **Phần việc:** đọc kết quả kiểm định và ghi nhận dấu hiệu lỗi theo lô; mở box xác minh `lo3`; xác minh kết quả sau sửa ở `lo1`, `lo2`.
