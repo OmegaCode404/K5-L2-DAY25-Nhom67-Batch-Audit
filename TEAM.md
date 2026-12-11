@@ -11,7 +11,8 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 
 | MSSV | Họ và tên | Mã vai | Phần việc |
 | --- | --- | --- | --- |
-| 03102 | Vũ Minh Châu | P1 | Kế hoạch kiểm định, mã lỗi, nguyên nhân gốc; điều phối quyết định cuối |
+| 031git add TEAM.md src ket-qua
+python -m labkit --checkpoint lock02 | Vũ Minh Châu | P1 | Kế hoạch kiểm định, mã lỗi, nguyên nhân gốc; điều phối quyết định cuối |
 | 03203 | Chu Việt Hùng | P3 | Đọc báo cáo script `lo4`, mở box `lo3`, xác minh sau sửa `lo1`, `lo2` |
 | 03054 | Trần Quang Vinh | P4 | QC (`qc.csv`), quyết định (`decision.md`), báo cáo lỗi model (`model_defect_report.md`) và phiếu lỗi; đọc báo cáo script `lo5`, mở box và sửa `lo4`, xác minh sau sửa `lo3` |
 | 03068 | Bùi Công Đạt | P5 | Điều phối T4, đổi vòng, rà tên tệp/hồ sơ nộp, tổng hợp `present.pdf` và `group_report.md` |
