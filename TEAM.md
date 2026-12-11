@@ -13,6 +13,7 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 | --- | --- | --- | --- |
 | 03102 | Vũ Minh Châu | P1 | Kế hoạch kiểm định, mã lỗi, nguyên nhân gốc; điều phối quyết định cuối |
 | 03203 | Chu Việt Hùng | P3 | Đọc báo cáo script `lo4`, mở box `lo3`, xác minh sau sửa `lo1`, `lo2` |
+| 03054 | Trần Quang Vinh | P4 | QC (`qc.csv`), quyết định (`decision.md`), báo cáo lỗi model (`model_defect_report.md`) và phiếu lỗi; đọc báo cáo script `lo5`, mở box và sửa `lo4`, xác minh sau sửa `lo3` |
 | 03068 | Bùi Công Đạt | P5 | Điều phối T4, đổi vòng, rà tên tệp/hồ sơ nộp, tổng hợp `present.pdf` và `group_report.md` |
 
 ## Chia vòng
@@ -46,7 +47,7 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 | Phụ trách hướng dẫn: kế hoạch, mã lỗi, luật quyết định, nguyên nhân gốc | Vũ Minh Châu (P1) |
 | Phụ trách script: `batch_checks.py`, `fix_lot.py` | |
 | Phụ trách nhật ký: nhật ký mở box và sửa, ngân sách, báo cáo lỗi model, phiếu lỗi | |
-| Phụ trách QC: QC ≥ 60 box, `qc.csv`, `decision.md` | |
+| Phụ trách QC: QC ≥ 60 box, `qc.csv`, `decision.md` | Trần Quang Vinh (P4) |
 | Tổng hợp: theo dõi đổi vòng, rà tên tệp, tổng hợp bằng chứng và phối hợp làm slide/báo cáo | Bùi Công Đạt (P5) |
 
 Làm lô nào thì ngồi máy giữ task của lô đó; máy chung giữ đủ 6 lô (xem [RULES](RULES.md)). Mỗi người ghi một quyết định mình đã đổi sau khi mở box, đưa vào slide 4.
